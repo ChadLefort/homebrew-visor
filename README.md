@@ -52,7 +52,7 @@ Read [how Visor works](https://visor.chadlefort.com/docs/getting-started/how-vis
 
 Visor brings its own Bun, `visor` CLI and backend, so you don't need Node, Bun or a checkout of the code.
 
-Not on a Mac, or rather skip Homebrew? There's a [DMG](https://visor.chadlefort.com/docs/install/macos/), [Linux packages](https://visor.chadlefort.com/docs/install/linux/) and a way to [build from source](https://visor.chadlefort.com/docs/install/from-source/).
+Not on a Mac, or want to skip Homebrew? Get the [DMG](https://visor.chadlefort.com/docs/install/macos/) or a [Linux package](https://visor.chadlefort.com/docs/install/linux/), or [build from source](https://visor.chadlefort.com/docs/install/from-source/).
 
 ## Update
 
