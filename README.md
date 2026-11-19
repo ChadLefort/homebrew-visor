@@ -1,12 +1,48 @@
-# Homebrew tap for Visor
+<p align="center">
+  <a href="https://visor.chadlefort.com">
+    <img alt="Visor: your local development agent, walking each item through Research, Branch, Reproduce, Implement, Validate, Review, Publish and Babysit" src=".github/assets/banner@2x.png" width="100%">
+  </a>
+</p>
 
-[Visor](https://visor.chadlefort.com/) is your local development agent. This tap installs its Mac app.
+<p align="center">
+  The Homebrew tap for <a href="https://visor.chadlefort.com">Visor</a>, your local development agent. It walks tasks from research to green pull requests, through
+  <strong>Research → Branch → Reproduce → Implement → Validate → Review → Publish → Babysit</strong>,
+  with one <a href="https://pi.dev">Pi</a> agent conversation per task.
+</p>
+
+<p align="center">
+  <a href="https://visor.chadlefort.com">Website</a> · <a href="https://visor.chadlefort.com/docs/">Docs</a> · <a href="https://www.youtube.com/watch?v=DRUyw0sQ750">Watch the tour</a> · <a href="https://www.youtube.com/watch?v=UkMTBYWaXek">Why I built it</a>
+</p>
+
+## Install
 
 ```sh
 brew install --cask chadlefort/visor/visor
 ```
 
 That one command adds the tap, downloads the DMG from Visor's [latest release](https://github.com/ChadLefort/visor/releases/latest), checks it against the release's checksum and puts Visor in Applications. Open it from there and the first launch walks you through setup.
+
+## What's in the app
+
+Manual mode pauses after each stage for your approval, and Auto keeps going until something blocks it. Workflow agents never merge a pull request or push the default branch. You merge from the app yourself.
+
+Around that workflow:
+
+- A browser pane beside the chat. Pick an element and Visor gets its selector, styles and a screenshot.
+- iOS simulators and Android emulators beside the conversation, to tap, scroll and type in.
+- Live mockups. Ask for options, then pick one with a click.
+- Guided review of a pull request, its checks and its stack, then merge from the app.
+- A code editor where you comment on a line and send it to the conversation.
+- Plain chats, projects, todos and crons.
+- The `visor` CLI, with a terminal UI for what needs you, your running worktrees and AI usage.
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=DRUyw0sQ750">
+    <img alt="Watch the Visor tour on YouTube" src=".github/assets/tour-thumbnail.jpg" width="640">
+  </a>
+</p>
+
+Read [how Visor works](https://visor.chadlefort.com/docs/getting-started/how-visor-works/) for the workflow and its limits.
 
 ## Requirements
 
@@ -15,6 +51,8 @@ That one command adds the tap, downloads the DMG from Visor's [latest release](h
 - `git`. If `git --version` asks you to install the command line developer tools, accept, or run `xcode-select --install`.
 
 Visor brings its own Bun, `visor` CLI and backend, so you don't need Node, Bun or a checkout of the code.
+
+Not on a Mac, or rather skip Homebrew? There's a [DMG](https://visor.chadlefort.com/docs/install/macos/), [Linux packages](https://visor.chadlefort.com/docs/install/linux/) and a way to [build from source](https://visor.chadlefort.com/docs/install/from-source/).
 
 ## Update
 
