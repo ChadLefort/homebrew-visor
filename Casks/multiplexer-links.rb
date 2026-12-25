@@ -1,6 +1,6 @@
 cask "multiplexer-links" do
-  version "0.1.0"
-  sha256 "f94f7c76e9bfcf562734a3a2ddd6d9f35efd3d8b50f0d5a6cccaa5146acdbbb1"
+  version "0.1.1"
+  sha256 "9a47aacf6520c84dec488054c693631574d88368b3b88db36abfb6a9d07a9c66"
 
   url "https://github.com/ChadLefort/multiplexer-links/releases/download/v#{version}/Multiplexer-Links-#{version}.zip"
   name "Multiplexer Links"
