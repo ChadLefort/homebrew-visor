@@ -21,6 +21,16 @@ brew install --cask chadlefort/visor/visor
 
 That one command adds the tap, downloads the DMG from Visor's [latest release](https://github.com/ChadLefort/visor/releases/latest), checks it against the release's checksum and puts Visor in Applications. Open it from there and the first launch walks you through setup.
 
+The tap has three casks:
+
+| Cask                | What you get                                                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `visor`             | The Mac app                                                                                                                                                   |
+| `visor-cli`         | [Visor for the terminal](https://visor.chadlefort.com/docs/install/terminal/), without the app. It runs on a Mac with Apple silicon and on Linux              |
+| `multiplexer-links` | [Multiplexer Links](https://github.com/ChadLefort/multiplexer-links), a small Mac app that opens Visor's Neovim links in a new tab of Rex, tmux or Herdr |
+
+Install the others the same way, as in `brew install --cask chadlefort/visor/visor-cli`.
+
 ## What's in the app
 
 - **Panes.** Open anything beside anything. Chats, files, terminals and the browser split the window, or take a tab of their own.
@@ -42,8 +52,10 @@ Read [how Visor works](https://visor.chadlefort.com/docs/getting-started/how-vis
 
 ## Requirements
 
+For the Mac app:
+
 - A Mac with Apple silicon
-- macOS 27 or newer. For an older macOS, use [Visor for the terminal](https://visor.chadlefort.com/docs/install/terminal/).
+- macOS 27 or newer. For an older macOS, use `visor-cli`.
 - `git`. If `git --version` asks you to install the command line developer tools, accept, or run `xcode-select --install`.
 
 Visor brings its own Bun, `visor` CLI and backend, so you don't need Node, Bun or a checkout of the code.
@@ -88,12 +100,16 @@ It should say `accepted` with `source=Notarized Developer ID`. See [how the Mac 
 
 Something not working? Start with [troubleshooting](https://visor.chadlefort.com/docs/troubleshooting/).
 
-## Maintaining the cask
+## Maintaining the casks
 
-`Casks/visor.rb` is generated, so don't edit it by hand. Once a release is public, run this from a Visor checkout that sits next to this repository:
+The casks are generated, so don't edit them by hand. Once a Visor release is public, run this from a Visor checkout that sits next to this repository:
 
 ```sh
 bun run release:cask
 ```
 
-It takes the version from `apps/app/package.json` and the DMG's checksum from the release's `.sha256`, then rewrites `Casks/visor.rb`. To write a specific release, pass its version, as in `bun run release:cask 0.1.0`. Commit and push the result, and the next `brew update` picks it up.
+It takes the version from `apps/app/package.json` and the checksums from the release's `.sha256` files, then rewrites `Casks/visor.rb` and `Casks/visor-cli.rb`. To write a specific release, pass its version, as in `bun run release:cask 0.1.0`.
+
+`Casks/multiplexer-links.rb` comes from `scripts/release.sh` in the [Multiplexer Links repository](https://github.com/ChadLefort/multiplexer-links), which leaves it in `dist/`.
+
+Commit and push the result, and the next `brew update` picks it up.
