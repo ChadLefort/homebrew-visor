@@ -1,17 +1,16 @@
 <p align="center">
   <a href="https://visor.chadlefort.com">
-    <img alt="Visor: your local development agent, walking each item through Research, Branch, Reproduce, Implement, Validate, Review, Publish and Babysit" src=".github/assets/banner@2x.png" width="100%">
+    <img alt="Visor: work with your agents side by side" src=".github/assets/banner@2x.png" width="100%">
   </a>
 </p>
 
 <p align="center">
-  The Homebrew tap for <a href="https://visor.chadlefort.com">Visor</a>, your local development agent. It walks tasks from research to green pull requests, through
-  <strong>Research → Branch → Reproduce → Implement → Validate → Review → Publish → Babysit</strong>,
-  with one <a href="https://pi.dev">Pi</a> agent conversation per task.
+  The Homebrew tap for <a href="https://visor.chadlefort.com">Visor</a>, an app for working with coding agents side by side.
+  It takes tasks from research to green pull requests, on the model accounts you already have.
 </p>
 
 <p align="center">
-  <a href="https://visor.chadlefort.com">Website</a> · <a href="https://visor.chadlefort.com/docs/">Docs</a> · <a href="https://www.youtube.com/watch?v=DRUyw0sQ750">Watch the tour</a> · <a href="https://www.youtube.com/watch?v=UkMTBYWaXek">Why I built it</a>
+  <a href="https://visor.chadlefort.com">Website</a> · <a href="https://visor.chadlefort.com/docs/">Docs</a> · <a href="https://www.youtube.com/watch?v=bqJSAPywiHs">Watch the tour</a> · <a href="https://www.youtube.com/watch?v=-MimWBgCVzg">Why I built it</a>
 </p>
 
 ## Install
@@ -24,20 +23,17 @@ That one command adds the tap, downloads the DMG from Visor's [latest release](h
 
 ## What's in the app
 
-Manual mode pauses after each stage for your approval, and Auto keeps going until something blocks it. Workflow agents never merge a pull request or push the default branch. You merge from the app yourself.
+- **Panes.** Open anything beside anything. Chats, files, terminals and the browser split the window, or take a tab of their own.
+- **Terminals.** Your [Rex](https://www.superlogical.com/rex) sessions from all your machines, as panes beside the chat.
+- **Workflows.** Eight stages for a ticket, three for a small fix, one for research, or your own. Each stage waits for your OK, or runs on Auto.
+- **Orchestrate.** Big work splits up across the models and machines you pick, then comes back as one.
+- **VMs.** Give a chat its own VM, with its own checkout and dev servers.
+- **Needs you.** One list of what's waiting on you, at the top of the sidebar.
 
-Around that workflow:
-
-- A browser pane beside the chat. Pick an element and Visor gets its selector, styles and a screenshot.
-- iOS simulators and Android emulators beside the conversation, to tap, scroll and type in.
-- Live mockups. Ask for options, then pick one with a click.
-- Guided review of a pull request, its checks and its stack, then merge from the app.
-- A code editor where you comment on a line and send it to the conversation.
-- Plain chats, projects, todos and crons.
-- The `visor` CLI, with a terminal UI for what needs you, your running worktrees and AI usage.
+There's also a code editor, a git graph, dev tools, emulators, crons, memory, GitHub and Jira pages and the `visor` CLI.
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=DRUyw0sQ750">
+  <a href="https://www.youtube.com/watch?v=bqJSAPywiHs">
     <img alt="Watch the Visor tour on YouTube" src=".github/assets/tour-thumbnail.jpg" width="640">
   </a>
 </p>
@@ -47,7 +43,7 @@ Read [how Visor works](https://visor.chadlefort.com/docs/getting-started/how-vis
 ## Requirements
 
 - A Mac with Apple silicon
-- macOS Sequoia or later
+- macOS 27 or newer. For an older macOS, use [Visor for the terminal](https://visor.chadlefort.com/docs/install/terminal/).
 - `git`. If `git --version` asks you to install the command line developer tools, accept, or run `xcode-select --install`.
 
 Visor brings its own Bun, `visor` CLI and backend, so you don't need Node, Bun or a checkout of the code.
@@ -78,7 +74,7 @@ That removes the app and keeps your profile in `~/.config/visor`. To delete your
 brew uninstall --zap --cask visor
 ```
 
-Zap can't be undone. Visor also keeps a copy of your shell environment in your keychain. To remove it, search Keychain Access for `dev.visor.desktop` and delete the item.
+Zap can't be undone. Delete the `visor.native` items in Keychain Access to clear the app's saved sign-ins.
 
 ## Signing
 
