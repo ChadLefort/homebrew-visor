@@ -2,10 +2,10 @@ cask "visor-cli" do
   arch arm: "arm64", intel: "x64"
   os macos: "macos", linux: "linux"
 
-  version "0.1.0"
-  sha256 arm:          "90c386e6247824cf4491fb925f5a34849c704d52d12c0ffc4529939f89cc49b1",
-         arm64_linux:  "2c603c12650a58d57434d5bc5982dd90f8b99529e03b14ece3d9864b64570922",
-         x86_64_linux: "ffe8db625e4ba8ff92383b8736c7accebdecfbc6bf949e054aef929bb1678704"
+  version "0.1.1"
+  sha256 arm:          "103ce249ad5a88be3b85b6125efa34dd2813cf2b4e54b490b5ec361b136b3f67",
+         arm64_linux:  "113130847f18d7f79845324ca361c6fadb46c277f069cb53a4a24e0b80c898af",
+         x86_64_linux: "0995d8d2bfb21aa3cd7e8e68538908b6ff151a384d82362c1f4e20c0a2bbd94b"
 
   on_macos do
     depends_on arch: :arm64
@@ -21,7 +21,13 @@ cask "visor-cli" do
     strategy :github_latest
   end
 
-  binary "visor/visor"
+  artifact "visor", target: "#{HOMEBREW_PREFIX}/lib/visor"
+  binary "#{HOMEBREW_PREFIX}/lib/visor/visor"
 
   zap trash: "~/.config/visor"
+
+  caveats <<~EOS
+    After an upgrade, move a running Visor to the new version with:
+      visor durable start
+  EOS
 end
