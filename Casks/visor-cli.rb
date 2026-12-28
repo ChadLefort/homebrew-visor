@@ -2,10 +2,10 @@ cask "visor-cli" do
   arch arm: "arm64", intel: "x64"
   os macos: "macos", linux: "linux"
 
-  version "0.2.1"
-  sha256 arm:          "9b49aa1ed7ef12f72852da05582fb37cfa85457f6cafd8c611111026adfb66b0",
-         arm64_linux:  "cfc634d9a8eef1c6456050de677aea429527b45ff3611987d3ce2db6d7024ef6",
-         x86_64_linux: "17a34cc081dd33bc06a48f5e2767e57ae757cbb8d2ca5df74e2d875a85a99d9e"
+  version "0.3.0"
+  sha256 arm:          "955e6f3621ec41f7d002ea75334c45d55581651156a10c522d9c37112a19a775",
+         arm64_linux:  "aee99afc20a49ffba066cacdc396bb7d6098d58c5d290082177c7642c187c705",
+         x86_64_linux: "a0bdd3315a6dee0b47f6f7874917376a56675db28a7b2e240c08f96f4a2d0ac0"
 
   on_macos do
     depends_on arch: :arm64

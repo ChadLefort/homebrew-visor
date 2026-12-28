@@ -1,6 +1,6 @@
 cask "visor" do
-  version "0.2.1"
-  sha256 "a925de388d96b7eba73cb84e023413c50049194173ed41f5baec12a4c9549da2"
+  version "0.3.0"
+  sha256 "9f8ef675efa4bfa802f39195cc61b14ced58215796b6e9d014876198abac60e5"
 
   url "https://github.com/ChadLefort/visor/releases/download/v#{version}/Visor-#{version}.dmg"
   name "Visor"
